@@ -64,6 +64,7 @@ function App() {
       {showCart && (
         <CartPanel
           items={cart}
+          onClear={() => setCart([])}
           onChangeQuantity={handleChangeQuantity}
           onRemove={handleRemove}
           onClose={() => setShowCart(false)}

@@ -4,19 +4,33 @@ import { formatPrice } from "../utils/format";
 
 type Props = {
   items: CartItem[];
+  onClear: () => void;
   onChangeQuantity: (productId: number, quantity: number) => void;
   onRemove: (productId: number) => void;
   onClose: () => void;
 };
 
-export default function CartPanel({ items, onChangeQuantity, onRemove, onClose }: Props) {
+export default function CartPanel({
+  items,
+  onClear,
+  onChangeQuantity,
+  onRemove,
+  onClose,
+}: Props) {
   return (
     <aside className="cart-panel">
       <div className="cart-head">
         <h2>Giỏ hàng</h2>
-        <button className="icon-btn" onClick={onClose} aria-label="Đóng giỏ hàng">
-          ✕
-        </button>
+        <div className="cart-actions">
+          {items.length > 0 && (
+            <button className="clear-cart-btn" onClick={onClear}>
+              Xóa hết
+            </button>
+          )}
+          <button className="icon-btn" onClick={onClose} aria-label="Đóng giỏ hàng">
+            ✕
+          </button>
+        </div>
       </div>
 
       {items.length === 0 ? (

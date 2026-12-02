@@ -248,6 +248,35 @@ main section + section {
   font-size: 14px;
 }
 
+.cart-head,
+.cart-actions {
+  display: flex;
+  align-items: center;
+}
+
+.cart-head {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cart-actions {
+  gap: 8px;
+}
+
+.clear-cart-btn,
+.icon-btn {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.clear-cart-btn {
+  background: #fde2e1;
+  color: #b42318;
+  font-weight: 600;
+}
+
 @media (max-width: 600px) {
   .promo-banner {
     min-height: 230px;
