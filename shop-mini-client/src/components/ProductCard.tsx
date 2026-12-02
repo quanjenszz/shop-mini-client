@@ -6,9 +6,8 @@ type Props = {
   onAdd: (product: Product) => void;
 };
 
-export default function ProductCard({ product }: Props) {
+export default function ProductCard({ product, onAdd }: Props) {
   const outOfStock = product.stock === 0;
-
   return (
     <div className="product-card">
       <img src={product.image} alt={product.name} />
@@ -17,7 +16,7 @@ export default function ProductCard({ product }: Props) {
         <h3>{product.name}</h3>
         <p className="product-price">{formatPrice(product.price)}</p>
         {outOfStock && <span className="badge-out">Hết hàng</span>}
-        <button className="btn" disabled={outOfStock}>
+        <button className="btn" disabled={outOfStock} onClick={() => onAdd(product)}>
           Thêm vào giỏ
         </button>
       </div>
