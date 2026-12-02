@@ -3,6 +3,7 @@ import { formatPrice } from "../utils/format";
 
 type Props = {
   product: Product;
+  onAdd: (product: Product) => void;
 };
 
 export default function ProductCard({ product }: Props) {
