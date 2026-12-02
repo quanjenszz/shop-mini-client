@@ -303,6 +303,27 @@ main section + section {
   font-size: 14px;
 }
 
+.empty-cart {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 20px 0;
+}
+
+.continue-shopping-btn {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #1f5fd1;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.continue-shopping-btn:hover {
+  background: #174bb0;
+}
+
 @media (max-width: 600px) {
   .promo-banner {
     min-height: 230px;

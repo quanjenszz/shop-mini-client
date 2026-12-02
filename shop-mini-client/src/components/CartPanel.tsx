@@ -34,7 +34,12 @@ export default function CartPanel({
       </div>
 
       {items.length === 0 ? (
-        <p className="empty">Giỏ hàng đang trống.</p>
+        <div className="empty-cart">
+          <p className="empty">Giỏ hàng đang trống.</p>
+          <button className="continue-shopping-btn" onClick={onClose}>
+            Tiếp tục mua sắm
+          </button>
+        </div>
       ) : (
         <ul className="cart-list">
           {items.map(({ product, quantity }) => (
