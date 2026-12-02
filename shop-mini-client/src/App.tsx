@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Header from "./components/Header";
+import Banner from "./components/Banner";
 import SearchBar from "./components/SearchBar";
 import ProductList from "./components/ProductList";
 import CartPanel from "./components/CartPanel";
@@ -45,6 +46,7 @@ function App() {
     <>
       <Header cartCount={countItems(cart)} onCartClick={() => setShowCart(!showCart)} />
       <main>
+        <Banner />
         <SearchBar
           keyword={keyword}
           category={category}

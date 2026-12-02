@@ -9,7 +9,7 @@ type Props = {
 
 export default function ProductList({ title, items, onAdd }: Props) {
   return (
-    <section className="container">
+    <section id="products" className="container">
       <h2 className="section-title">
         {title} <small>({items.length})</small>
       </h2>
