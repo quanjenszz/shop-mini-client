@@ -20,6 +20,7 @@ function App() {
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<SortOrder | "">("");
+  const [inStockOnly, setInStockOnly] = useState(false);
   const [showCart, setShowCart] = useState(false);
   const categories = getCategories(products);
 
@@ -28,6 +29,7 @@ function App() {
     keyword,
     category: category || undefined,
     sort: sort || undefined,
+    inStockOnly,
   });
 
   // Hàm xử lý sự kiện: luôn tạo mảng mới, không sửa trực tiếp state cũ
@@ -54,10 +56,12 @@ function App() {
           keyword={keyword}
           category={category}
           sort={sort}
+          inStockOnly={inStockOnly}
           categories={categories}
           onKeywordChange={setKeyword}
           onCategoryChange={setCategory}
           onSortChange={setSort}
+          onInStockOnlyChange={setInStockOnly}
         />
         <ProductList title="Sản phẩm" items={visibleProducts} onAdd={handleAdd} />
       </main>
