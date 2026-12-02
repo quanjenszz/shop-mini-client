@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Header from "./components/Header";
 import Banner from "./components/Banner";
+import CategoryList from "./components/CategoryList";
 import SearchBar from "./components/SearchBar";
 import ProductList from "./components/ProductList";
 import CartPanel from "./components/CartPanel";
@@ -20,6 +21,7 @@ function App() {
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<SortOrder | "">("");
   const [showCart, setShowCart] = useState(false);
+  const categories = getCategories(products);
 
   // Giá trị suy ra từ state: tính lại mỗi lần render, không cần state riêng
   const visibleProducts = filterProducts(products, {
@@ -47,11 +49,12 @@ function App() {
       <Header cartCount={countItems(cart)} onCartClick={() => setShowCart(!showCart)} />
       <main>
         <Banner />
+        <CategoryList categories={categories} />
         <SearchBar
           keyword={keyword}
           category={category}
           sort={sort}
-          categories={getCategories(products)}
+          categories={categories}
           onKeywordChange={setKeyword}
           onCategoryChange={setCategory}
           onSortChange={setSort}
