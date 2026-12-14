@@ -68,6 +68,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  function removePurchasedItems(submitted: CartItem[]) {
+    const purchasedQuantities = new Map(
+      submitted.map(({ product, quantity }) => [product.id, quantity]),
+    );
+
+    setItems((previous) => previous.flatMap((item) => {
+      const purchased = purchasedQuantities.get(item.product.id);
+      if (purchased === undefined) return [item];
+      const remaining = item.quantity - purchased;
+      return remaining > 0 ? [{ ...item, quantity: remaining }] : [];
+    }));
+  }
+
   return (
     <CartContext value={{
       items,
@@ -76,6 +89,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       add,
       changeQuantity,
       remove: (productId) => setItems((previous) => removeFromCart(previous, productId)),
+      removePurchasedItems,
       clear: () => setItems([]),
     }}>
       {children}

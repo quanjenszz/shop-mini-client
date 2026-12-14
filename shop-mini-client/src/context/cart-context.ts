@@ -9,6 +9,7 @@ type CartContextValue = {
   add: (product: Product, quantity?: number) => void;
   changeQuantity: (productId: number, quantity: number) => void;
   remove: (productId: number) => void;
+  removePurchasedItems: (submitted: CartItem[]) => void;
   clear: () => void;
 };
 

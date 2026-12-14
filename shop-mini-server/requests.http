@@ -1,0 +1,99 @@
+@api = http://127.0.0.1:4000/api
+
+### Kiểm tra API
+GET {{api}}/health
+
+### Danh sách danh mục (200)
+GET {{api}}/categories
+
+### Trang 1, bốn sản phẩm rẻ nhất (200)
+GET {{api}}/products?page=1&limit=4&sort=price_asc
+
+### Tìm tên không phân biệt dấu (200)
+GET {{api}}/products?keyword=ao
+
+### Lọc theo danh mục (200)
+GET {{api}}/products?categoryId=1
+
+### Chi tiết sản phẩm (200)
+GET {{api}}/products/2
+
+### Query sai (400, hai trường)
+GET {{api}}/products?sort=abc&page=0
+
+### Body sai (400, ba trường)
+POST {{api}}/products
+Content-Type: application/json
+
+{
+  "name": "A",
+  "price": -1
+}
+
+### Danh mục không tồn tại (400)
+POST {{api}}/products
+Content-Type: application/json
+
+{
+  "name": "Mũ lưỡi trai",
+  "price": 99000,
+  "categoryId": 99
+}
+
+### Tạo sản phẩm mẫu (201)
+# @name createProduct
+POST {{api}}/products
+Content-Type: application/json
+
+{
+  "name": "Mũ lưỡi trai",
+  "price": 99000,
+  "stock": 30,
+  "categoryId": 4
+}
+
+### Sửa sản phẩm vừa tạo (200)
+PUT {{api}}/products/{{createProduct.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "name": "Mũ lưỡi trai",
+  "price": 89000,
+  "stock": 20,
+  "categoryId": 4
+}
+
+### Xóa sản phẩm vừa tạo (204)
+DELETE {{api}}/products/{{createProduct.response.body.$.id}}
+
+### Đặt 2 áo thun và 1 bình giữ nhiệt (201, trừ tồn kho)
+# @name createOrder
+POST {{api}}/orders
+Content-Type: application/json
+
+{
+  "customerName": "Nguyễn Văn An",
+  "phone": "0901234567",
+  "address": "123 Nguyễn Trãi, Quận 1",
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 4, "quantity": 1 }
+  ]
+}
+
+### Xem lại đơn hàng vừa tạo (200)
+GET {{api}}/orders/{{createOrder.response.body.$.id}}
+
+### Đặt quá số lượng quần jean tồn kho (409)
+POST {{api}}/orders
+Content-Type: application/json
+
+{
+  "customerName": "Nguyễn Văn An",
+  "phone": "0901234567",
+  "address": "123 Nguyễn Trãi, Quận 1",
+  "items": [{ "productId": 2, "quantity": 50 }]
+}
+
+### Xóa áo thun đã có trong đơn hàng (409)
+DELETE {{api}}/products/1

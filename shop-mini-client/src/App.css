@@ -400,6 +400,73 @@ main section + section {
   margin-top: 20px;
 }
 
+.checkout {
+  max-width: 540px;
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #d6deeb;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.checkout h2 {
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.checkout fieldset {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  border: 0;
+}
+
+.checkout label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.checkout input,
+.checkout textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d6deeb;
+  border-radius: 8px;
+  color: #1f2937;
+  font: inherit;
+  font-weight: 400;
+}
+
+.checkout textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.checkout button {
+  justify-self: start;
+}
+
+.checkout-error {
+  margin-top: 14px;
+  color: #b42318;
+}
+
+.checkout-error ul {
+  margin-top: 4px;
+  padding-left: 20px;
+}
+
+.checkout-success {
+  display: grid;
+  gap: 8px;
+}
+
+.cart-table .link-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 @media (max-width: 600px) {
   .header-inner {
     height: auto;
